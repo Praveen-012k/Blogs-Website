@@ -9,10 +9,11 @@ from sqlalchemy.orm import relationship, DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import Integer, String, Text
 from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
-
+import os
+from  dotenv import load_dotenv
 from forms import CreatePostForm
 from forms import Register_form ,Login_form,CommentForm
-
+load_dotenv()
 '''
 Make sure the required packages are installed: 
 Open the Terminal in PyCharm (bottom left). 
@@ -35,7 +36,7 @@ gravatar = Gravatar(app,
                     force_default=False,
                     force_lower=False)
 
-app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+app.config['SECRET_KEY'] = os.environ["SECRET_KEY"]
 ckeditor = CKEditor(app)
 Bootstrap5(app)
 
@@ -79,7 +80,6 @@ class Comments(db.Model):
     comments : Mapped[str] = mapped_column(Text,nullable=False)
     author_id : Mapped[int] = mapped_column(Integer,db.ForeignKey("user.id"))
     comments_posted = relationship("User",back_populates="comments")
-
     post_id: Mapped[int] = mapped_column(Integer, db.ForeignKey("blog_posts.id"))
     parent_post = relationship("BlogPost", back_populates="comments_author")
 
@@ -247,4 +247,4 @@ def contact():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5002)
+    app.run(debug=False, port=5002)
